@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dugout Sports Hub — Internship Credential Verification</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #040d1a;
+    --bg-secondary: #0a1628;
+    --bg-card: #0f1e36;
+    --bg-card2: #132240;
+    --accent-gold: #d4a017;
+    --accent-green: #00c851;
+    --accent-blue: #1e88e5;
+    --accent-red: #e53935;
+    --text-primary: #f0f4ff;
+    --text-secondary: #8fa8cc;
+    --text-muted: #4a6080;
+    --border: rgba(30,136,229,0.18);
+    --border-glow: rgba(212,160,23,0.4);
+    --shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -20%, rgba(30,136,229,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(212,160,23,0.06) 0%, transparent 60%);
+  }
+
+  /* ─── Header ─── */
+  .site-header {
+    background: rgba(10,22,40,0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 24px;
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #d4a017, #f0c040);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900;
+    color: #040d1a;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: -1px;
+  }
+  .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-primary); }
+  .logo-text span { color: var(--accent-gold); }
+  .header-tagline {
+    font-size: 12px; color: var(--text-secondary);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    display: none;
+  }
+  @media(min-width:600px) { .header-tagline { display: block; } }
+
+  /* ─── Hero Banner ─── */
+  .hero {
+    background: linear-gradient(135deg, #0a1628 0%, #0f1e36 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🏏';
+    position: absolute; font-size: 160px; opacity: 0.04;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,160,23,0.12);
+    border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 50px;
+    padding: 6px 18px; margin-bottom: 16px;
+    font-size: 12px; font-weight: 700; color: var(--accent-gold);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--accent-gold); }
+  .hero p { color: var(--text-secondary); font-size: 15px; max-width: 480px; margin: 0 auto; }
+
+  /* ─── Main Container ─── */
+  .main { max-width: 720px; margin: 0 auto; padding: 36px 16px 60px; }
+
+  /* ─── Lookup Form ─── */
+  .lookup-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .lookup-card h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px; font-weight: 700;
+    margin-bottom: 22px;
+    color: var(--text-primary);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lookup-card h2::before {
+    content: '🔍';
+    font-size: 18px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  @media(max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-secondary);
+  }
+  .form-group input {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-size: 15px; font-family: 'Nunito', sans-serif;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(30,136,229,0.15);
+  }
+  .form-group input::placeholder { color: var(--text-muted); }
+  .btn-verify {
+    width: 100%;
+    background: linear-gradient(135deg, #d4a017, #f0c040);
+    color: #040d1a; border: none; border-radius: 10px;
+    padding: 14px 24px; font-size: 15px; font-weight: 800;
+    font-family: 'Rajdhani', sans-serif; letter-spacing: 0.06em;
+    text-transform: uppercase; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(212,160,23,0.3);
+  }
+  .btn-verify:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(212,160,23,0.45); }
+  .btn-verify:active { transform: translateY(0); }
+
+  /* ─── Error State ─── */
+  .error-box {
+    display: none;
+    background: rgba(229,57,53,0.1);
+    border: 1.5px solid rgba(229,57,53,0.35);
+    border-radius: 10px; padding: 16px 20px;
+    margin-top: 18px;
+    color: #ff7070; font-size: 14px; font-weight: 600;
+    text-align: center;
+  }
+  .error-box.show { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+  /* ─── Credential Card ─── */
+  #credentialCard { display: none; }
+  #credentialCard.show { display: block; animation: fadeUp 0.5s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .verified-banner {
+    background: linear-gradient(135deg, rgba(0,200,81,0.12), rgba(0,200,81,0.06));
+    border: 1.5px solid rgba(0,200,81,0.35);
+    border-radius: 14px 14px 0 0;
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .verified-left { display: flex; align-items: center; gap: 12px; }
+  .verified-icon {
+    width: 44px; height: 44px;
+    background: rgba(0,200,81,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .verified-label { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent-green); }
+  .verified-sub { font-size: 12px; color: rgba(0,200,81,0.7); letter-spacing: 0.05em; }
+  .official-badge {
+    background: rgba(212,160,23,0.18);
+    border: 1.5px solid rgba(212,160,23,0.5);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 11px; font-weight: 800;
+    color: var(--accent-gold); letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cred-body {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  @media(max-width: 520px) { .cred-grid { grid-template-columns: 1fr; } }
+
+  .cred-field {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    border-right: 1px solid rgba(255,255,255,0.04);
+  }
+  .cred-field:nth-child(even) { border-right: none; }
+  .cred-field:nth-last-child(-n+2) { border-bottom: none; }
+  @media(max-width: 520px) {
+    .cred-field { border-right: none; }
+    .cred-field:nth-last-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .cred-field:last-child { border-bottom: none; }
+  }
+
+  .cred-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .cred-value {
+    font-size: 16px; font-weight: 700;
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif; letter-spacing: 0.02em;
+  }
+  .cred-value.highlight { color: var(--accent-gold); }
+  .cred-value.code {
+    font-family: 'Courier New', monospace;
+    font-size: 15px; font-weight: 600;
+    color: var(--accent-blue);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── Issued By Section ─── */
+  .issued-section {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 20px;
+    display: flex; gap: 18px; align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+  .issued-logo {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: linear-gradient(135deg, #d4a017, #f0c040);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px; font-weight: 900; color: #040d1a;
+  }
+  .issued-info { flex: 1; }
+  .issued-by-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .issued-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .issued-details {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+  }
+  .issued-details a { color: var(--accent-blue); text-decoration: none; }
+  .issued-details a:hover { text-decoration: underline; }
+
+  /* ─── QR Section ─── */
+  .qr-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 20px;
+    display: flex; align-items: center; gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .qr-image {
+    background: white;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+  .qr-image img { display: block; width: 120px; height: 120px; }
+  .qr-text h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px; font-weight: 700; margin-bottom: 6px;
+  }
+  .qr-text p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ─── About Dugout Section ─── */
+  .about-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+  }
+  .about-section h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .about-section h2 span { color: var(--accent-gold); }
+  .about-section p {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.75; margin-bottom: 12px;
+  }
+  .about-section p:last-child { margin-bottom: 0; }
+
+  /* ─── Contact Footer ─── */
+  .contact-footer {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    box-shadow: var(--shadow);
+  }
+  .contact-item { display: flex; gap: 12px; align-items: flex-start; }
+  .contact-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(30,136,229,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .contact-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 3px;
+  }
+  .contact-value {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.5;
+  }
+  .contact-value a { color: var(--accent-blue); text-decoration: none; }
+
+  /* ─── Site Footer ─── */
+  .site-footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  .site-footer a { color: var(--accent-blue); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="https://dugoutsportshub.com" class="logo-area">
+      <div class="logo-icon">D</div>
+      <div class="logo-text">Dugout <span>Sports Hub</span></div>
+    </a>
+    <div class="header-tagline">Internship · Credential Verification</div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">✅ Official Record · Academic Year 2025–26</div>
+  <h1>Internship <span>Credential</span> Verification</h1>
+  <p>Verify the authenticity of Dugout Sports Hub internship credentials issued to our interns.</p>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Lookup Form -->
+  <div class="lookup-card">
+    <h2>Verify Your Credential</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Learner Code</label>
+        <input type="text" id="codeInput" placeholder="e.g. 58936247" />
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="nameInput"  />
+      </div>
+    </div>
+    <button class="btn-verify" onclick="verifyCredential()">🔍 Verify Credential</button>
+    <div class="error-box" id="errorBox">
+      ❌ &nbsp; Incorrect Learner Code or Name. Please check your details and try again.
+    </div>
+  </div>
+
+  <!-- Credential Card (hidden until verified) -->
+  <div id="credentialCard">
+
+    <!-- Verified Banner + Body -->
+    <div class="verified-banner">
+      <div class="verified-left">
+        <div class="verified-icon">✅</div>
+        <div>
+          <div class="verified-label">Credential Verified</div>
+          <div class="verified-sub">OFFICIAL RECORD · DUGOUT SPORTS HUB</div>
+        </div>
+      </div>
+      <div class="official-badge">✦ Official Record</div>
+    </div>
+
+    <div class="cred-body">
+      <div class="cred-grid">
+        <div class="cred-field">
+          <div class="cred-label">Learner Code</div>
+          <div class="cred-value code">10558167</div>
+        </div>
+        <div class="cred-field">
+          <div class="cred-label">Full Name</div>
+          <div class="cred-value">Priyanshi Khandelwal</div>
+        </div>
+        <div class="cred-field">
+          <div class="cred-label">Email Address</div>
+          <div class="cred-value" style="font-size:13px; color: #8fa8cc;">priyanshikhandelwal52@gmail.com</div>
+        </div>
+        <div class="cred-field">
+          <div class="cred-label">Program / Course Name</div>
+          <div class="cred-value highlight">SEO Intern</div>
+        </div>
+        <div class="cred-field">
+          <div class="cred-label">Degree &amp; Semester</div>
+          <div class="cred-value">BCA – 6th Semester</div>
+        </div>
+        <div class="cred-field">
+          <div class="cred-label">Roll Number</div>
+          <div class="cred-value">115125</div>
+        </div>
+        <div class="cred-field">
+          <div class="cred-label">Academic Institution</div>
+          <div class="cred-value">University Maharani College</div>
+        </div>
+        <div class="cred-field">
+          <div class="cred-label">Academic Year</div>
+          <div class="cred-value">2025 – 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Issued By -->
+    <div class="issued-section">
+      <div class="issued-logo">D</div>
+      <div class="issued-info">
+        <div class="issued-by-label">Issued By</div>
+        <div class="issued-name">Dugout Sports Hub</div>
+        <div class="issued-details">
+          Online Internship Program · Academic Year 2025–26<br>
+          📞 <a href="tel:+916378260182">+91 6378260182</a> &nbsp;·&nbsp;
+          ✉️ <a href="mailto:support@dugoutsportshub.com">support@dugoutsportshub.com</a><br>
+          🌐 <a href="https://dugoutsportshub.com" target="_blank">dugoutsportshub.com</a>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- About Dugout -->
+    <div class="about-section">
+      <h2>About <span>Dugout Sports Hub</span></h2>
+      <p>Dugout Sports Hub was created with a simple vision — to support athletes by providing quality sports equipment, expert repair services, and practical learning resources all in one place. Our goal is to build a platform where players not only buy gear but also improve their game and take better care of their equipment.</p>
+      <p>Cricket is at the heart of what we do. We understand that for many players, the sport is more than just a game. It is a passion, a discipline, and a journey of constant improvement. That is why Dugout Sports Hub focuses on delivering solutions that help players perform better on the field while extending the life of their equipment.</p>
+      <p>We are a multi-brand cricket marketplace, creators of Dugout performance products, expert cricket gear repair specialists, and a hub for cricket learning and skill development.</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-footer">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:+916378260182">+91 6378260182</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:support@dugoutsportshub.com">support@dugoutsportshub.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Website</div>
+          <div class="contact-value"><a href="https://dugoutsportshub.com" target="_blank">dugoutsportshub.com</a></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end credentialCard -->
+
+  <!-- Footer -->
+  <div class="site-footer">
+    © 2025–26 <a href="https://dugoutsportshub.com">Dugout Sports Hub</a>. All rights reserved. &nbsp;·&nbsp; Guard The Yard 🏏
+  </div>
+
+</div><!-- end main -->
+
+<script>
+  function verifyCredential() {
+    const code = document.getElementById('codeInput').value.trim();
+    const name = document.getElementById('nameInput').value.trim().toLowerCase();
+    const errorBox = document.getElementById('errorBox');
+    const card = document.getElementById('credentialCard');
+
+    // Valid credential
+    const validCode = '10558167';
+    const validName = 'priyanshi khandelwal';
+
+    if (code === validCode && name === validName) {
+      errorBox.classList.remove('show');
+      card.classList.add('show');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      card.classList.remove('show');
+      errorBox.classList.add('show');
+    }
+  }
+
+  // Allow Enter key to trigger verification
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') verifyCredential();
+  });
+
+  // Auto-fill from URL params if present
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('code') && params.get('name')) {
+    document.getElementById('codeInput').value = params.get('code');
+    document.getElementById('nameInput').value = params.get('name').replace(/\+/g, ' ');
+    verifyCredential();
+  }
+</script>
+</body>
+</html>
